@@ -91,8 +91,11 @@ A known dependency needs only its minimum:
 ],
 ```
 
-WordPress is compared the way core's `is_wp_version_compatible()` compares it,
-without a pre-release suffix, so 7.1-RC1 meets `'wp' => '7.1'`.
+WordPress is checked with core's `is_wp_version_compatible()`, the check it
+makes of a "Requires at least" header: without a pre-release suffix, so 7.1-RC1
+meets `'wp' => '7.1'`, and with a trailing `.0` read as the release, so 6.5
+meets `'wp' => '6.5.0'`. Every other version gets the same `.0` reading (3.6
+meets `'3.6.0'`), but keeps its suffix: 3.6.0-beta1 does not.
 
 Anything else says how to find it:
 

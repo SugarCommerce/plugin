@@ -289,6 +289,26 @@ function get_bloginfo( $show = '' ) {
 	return 'version' === $show ? $GLOBALS['pl']['wp_version'] : '';
 }
 
+function wp_get_wp_version() {
+	return $GLOBALS['pl']['wp_version'];
+}
+
+// As core's: the -RC1 or -src suffix dropped, and a three-part minimum
+// ending in .0 read as its two-part release.
+function is_wp_version_compatible( $required ) {
+	list( $version ) = explode( '-', wp_get_wp_version() );
+
+	if ( is_string( $required ) ) {
+		$trimmed = trim( $required );
+
+		if ( substr_count( $trimmed, '.' ) > 1 && str_ends_with( $trimmed, '.0' ) ) {
+			$required = substr( $trimmed, 0, -2 );
+		}
+	}
+
+	return empty( $required ) || version_compare( $version, $required, '>=' );
+}
+
 function load_plugin_textdomain( $domain, $deprecated = false, $path = false ) {
 	$GLOBALS['pl']['textdomains'][] = [ $domain, $path ];
 

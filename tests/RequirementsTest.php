@@ -60,6 +60,29 @@ final class RequirementsTest extends TestCase {
 		$this->assertFalse( ( new Requirements( [ 'wp' => '7.1.5' ] ) )->met() );
 	}
 
+	public function test_a_wordpress_minimum_ending_in_zero_is_its_release(): void {
+		$GLOBALS['pl']['wp_version'] = '6.5';
+
+		$this->assertTrue( ( new Requirements( [ 'wp' => '6.5.0' ] ) )->met(), '6.5.0 is 6.5, as is_wp_version_compatible() reads it.' );
+		$this->assertFalse( ( new Requirements( [ 'wp' => '6.6' ] ) )->met() );
+
+		$GLOBALS['pl']['wp_version'] = '6.5-RC3';
+
+		$this->assertTrue( ( new Requirements( [ 'wp' => '6.5.0' ] ) )->met() );
+		$this->assertFalse( ( new Requirements( [ 'wp' => '6.5.1' ] ) )->met() );
+	}
+
+	public function test_a_plugin_minimum_ending_in_zero_is_its_release(): void {
+		$at = static fn( string $version ) => new Requirements( [ 'dep' => [ 'current' => static fn() => $version, 'minimum' => '3.6.0' ] ] );
+
+		$this->assertTrue( $at( '3.6' )->met(), 'version_compare() puts 3.6 below 3.6.0.' );
+		$this->assertTrue( $at( '3.6.0' )->met() );
+		$this->assertTrue( $at( '3.6.1' )->met() );
+		$this->assertFalse( $at( '3.5.9' )->met() );
+		$this->assertFalse( $at( '3.6.0-beta1' )->met(), 'A pre-release of 3.6.0 is not 3.6.0.' );
+		$this->assertTrue( ( new Requirements( [ 'php' => '8.0.0' ] ) )->met() );
+	}
+
 	public function test_only_wordpress_drops_a_pre_release_suffix(): void {
 		$requirement = [
 			'current' => static fn() => '3.6.1-beta1',

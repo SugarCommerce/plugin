@@ -318,20 +318,26 @@ final class Requirements {
 
 		foreach ( $this->requirements as $id => $requirement ) {
 			$found   = $this->find( $requirement );
-			$compare = $found['version'];
+			$minimum = (string) self::value( $requirement['minimum'] );
 
-			// WordPress is compared the way core's is_wp_version_compatible()
-			// compares it: without the -alpha, -beta, -RC1 or -src suffix. Left
-			// on, 7.1-RC1 is below 7.1, and a site testing the release
-			// candidate is told it is too old for it.
-			if ( 'wp' === $id && is_string( $compare ) ) {
-				$compare = explode( '-', $compare, 2 )[0];
+			// WordPress's own version is judged by core's
+			// is_wp_version_compatible(), the check WordPress makes of a
+			// plugin's "Requires at least" header. It drops the -RC1 or -src
+			// suffix, so a site testing the release candidate is not told it
+			// is too old, and reads '6.5.0' as '6.5'. Comparing by hand got the
+			// second wrong: 6.5 is below 6.5.0 to version_compare(). A `current`
+			// of your own is a version core knows nothing about, so it is
+			// compared like any other.
+			if ( 'wp' === $id && ! is_callable( $requirement['current'] ) && function_exists( 'is_wp_version_compatible' ) ) {
+				$met = $found['exists'] && is_wp_version_compatible( $minimum );
+			} else {
+				$met = $found['exists'] && self::minimum_met( $found['version'], $minimum );
 			}
 
 			$this->requirement_results[ $id ] = [
 				'exists'  => $found['exists'],
 				'current' => $found['version'],
-				'met'     => $found['exists'] && self::minimum_met( $compare, (string) self::value( $requirement['minimum'] ) ),
+				'met'     => $met,
 			];
 		}
 
@@ -508,7 +514,32 @@ final class Requirements {
 			return false;
 		}
 
-		return version_compare( $current, $minimum, '>=' );
+		return version_compare( self::without_zeros( $current, $minimum ), self::without_zeros( $minimum, $current ), '>=' );
+	}
+
+	/**
+	 * A version without the trailing ".0"s that change nothing.
+	 *
+	 * version_compare() reads 3.6 as below 3.6.0, so a plugin at 3.6 asked
+	 * for 3.6.0 would be refused, the mistake core's
+	 * is_wp_version_compatible() guards against for WordPress. Only plain
+	 * numbers are trimmed, and only when the other side is plain too: 3.6.0-beta1
+	 * is a pre-release of 3.6.0, and trimming the minimum to 3.6 would let it
+	 * through.
+	 *
+	 * @param string $version The version to trim.
+	 * @param string $other   The version it is compared with.
+	 *
+	 * @return string
+	 */
+	private static function without_zeros( string $version, string $other ): string {
+		$plain = '/^\d+(\.\d+)*$/';
+
+		if ( ! preg_match( $plain, trim( $version ) ) || ! preg_match( $plain, trim( $other ) ) ) {
+			return $version;
+		}
+
+		return (string) preg_replace( '/(\.0+)+$/', '', trim( $version ) );
 	}
 
 	/**
