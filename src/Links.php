@@ -9,12 +9,14 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Plugin;
 
+use Closure;
+
 /**
- * A loaded plugin's links on the plugins screen.
+ * A plugin's links on the plugins screen.
  *
- * `plugin_links` go beside Deactivate (Settings, Docs); `plugin_meta` go
- * under the description, beside the version (Support, GitHub). Each is either
- * a URL, with the key as its text, or an array:
+ * Action links go beside Deactivate (Settings, Docs); meta links go under
+ * the description, beside the version (Support, GitHub). Each is either a
+ * URL, with the key as its text, or an array:
  *
  *     'settings' => [
  *         'url'        => admin_url( 'options-general.php?page=my-plugin' ),
@@ -25,16 +27,53 @@ namespace SugarCommerce\Plugin;
  *     ],
  *
  * `text` may be a closure so that `__()` waits until the screen is drawn,
- * after init, rather than running when the plugin registers.
+ * after init, rather than running when the plugin registers. Either list
+ * may be a closure too, asked as the row is drawn: for links whose address
+ * comes from functions not loaded yet, or that depend on where things stand
+ * (a "Set up" link until setup is done).
+ *
+ * A plugin registered with Plugin gets these from its `plugin_links` and
+ * `plugin_meta`; any other plugin calls Links::add() itself.
  */
 final class Links {
 
 	/**
-	 * Links for a loaded plugin.
+	 * Links for a plugin.
 	 *
-	 * @param Plugin $plugin The plugin.
+	 * @param string                                             $basename `folder/file.php`.
+	 * @param array<string, string|array<string, mixed>>|Closure $actions  Beside Deactivate.
+	 * @param array<string, string|array<string, mixed>>|Closure $meta     Under the description.
+	 * @param bool                                               $network  In the network admin too.
 	 */
-	public function __construct( private Plugin $plugin ) {}
+	public function __construct(
+		private string $basename,
+		private array|Closure $actions = [],
+		private array|Closure $meta = [],
+		private bool $network = false
+	) {}
+
+	/**
+	 * Put a plugin's links on the plugins screen.
+	 *
+	 *     Links::add( __FILE__, static fn() => [
+	 *         'settings' => [ 'url' => my_settings_url(), 'capability' => 'manage_options' ],
+	 *     ], [
+	 *         'docs' => 'https://example.com/docs',
+	 *     ] );
+	 *
+	 * @param string                                             $file    The plugin's main file.
+	 * @param array<string, string|array<string, mixed>>|Closure $actions Beside Deactivate.
+	 * @param array<string, string|array<string, mixed>>|Closure $meta    Under the description.
+	 * @param bool                                               $network In the network admin too.
+	 *
+	 * @return self
+	 */
+	public static function add( string $file, array|Closure $actions = [], array|Closure $meta = [], bool $network = false ): self {
+		$links = new self( plugin_basename( $file ), $actions, $meta, $network );
+		$links->hook();
+
+		return $links;
+	}
 
 	/**
 	 * Hook onto the plugins screen, and the network one for a network plugin.
@@ -42,18 +81,15 @@ final class Links {
 	 * @return void
 	 */
 	public function hook(): void {
-		$config   = $this->plugin->config();
-		$basename = $this->plugin->basename();
+		if ( [] !== $this->actions ) {
+			add_filter( "plugin_action_links_{$this->basename}", [ $this, 'action_links' ] );
 
-		if ( ! empty( $config['plugin_links'] ) ) {
-			add_filter( "plugin_action_links_{$basename}", [ $this, 'action_links' ] );
-
-			if ( $config['network'] ) {
-				add_filter( "network_admin_plugin_action_links_{$basename}", [ $this, 'action_links' ] );
+			if ( $this->network ) {
+				add_filter( "network_admin_plugin_action_links_{$this->basename}", [ $this, 'action_links' ] );
 			}
 		}
 
-		if ( ! empty( $config['plugin_meta'] ) ) {
+		if ( [] !== $this->meta ) {
 			add_filter( 'plugin_row_meta', [ $this, 'row_meta' ], 10, 2 );
 		}
 	}
@@ -66,7 +102,7 @@ final class Links {
 	 * @return array<string, string>
 	 */
 	public function action_links( $links ): array {
-		return array_merge( $this->build( (array) $this->plugin->config()['plugin_links'], '' ), (array) $links );
+		return array_merge( $this->build( self::resolve( $this->actions ), '' ), (array) $links );
 	}
 
 	/**
@@ -80,11 +116,22 @@ final class Links {
 	public function row_meta( $links, $plugin_file ): array {
 		$links = (array) $links;
 
-		if ( $plugin_file !== $this->plugin->basename() ) {
+		if ( $plugin_file !== $this->basename ) {
 			return $links;
 		}
 
-		return array_merge( $links, array_values( $this->build( (array) $this->plugin->config()['plugin_meta'], '_blank' ) ) );
+		return array_merge( $links, array_values( $this->build( self::resolve( $this->meta ), '_blank' ) ) );
+	}
+
+	/**
+	 * A list of links, asked for now when it is a closure.
+	 *
+	 * @param array<string, mixed>|Closure $links The links, or what gives them.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function resolve( array|Closure $links ): array {
+		return $links instanceof Closure ? (array) $links() : $links;
 	}
 
 	/**

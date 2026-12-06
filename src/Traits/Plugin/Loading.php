@@ -125,12 +125,23 @@ trait Loading {
 		}
 
 		if ( ! empty( $this->config['plugin_links'] ) || ! empty( $this->config['plugin_meta'] ) ) {
-			( new Links( $this ) )->hook();
+			( new Links( $this->basename, self::links( $this->config['plugin_links'] ), self::links( $this->config['plugin_meta'] ), (bool) $this->config['network'] ) )->hook();
 		}
 
 		if ( ! empty( $this->config['notices'] ) ) {
 			( new Notices( $this ) )->hook();
 		}
+	}
+
+	/**
+	 * A configured list of links, as Links takes it: an array, or a closure.
+	 *
+	 * @param mixed $links `plugin_links` or `plugin_meta`.
+	 *
+	 * @return array<string, mixed>|\Closure
+	 */
+	private static function links( $links ) {
+		return $links instanceof \Closure ? $links : (array) $links;
 	}
 
 	/**

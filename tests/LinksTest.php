@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Plugin\Tests;
 
+use SugarCommerce\Plugin\Links;
 use SugarCommerce\Plugin\Plugin;
 
 /**
@@ -91,5 +92,52 @@ final class LinksTest extends PluginTestCase {
 		$this->load( [ 'plugin_links' => [ 'x' => [ 'url' => 'https://example.test', 'text' => '<b>Bold</b>' ] ] ] );
 
 		$this->assertStringContainsString( '&lt;b&gt;Bold&lt;/b&gt;', apply_filters( 'plugin_action_links_linked/linked.php', [] )['x'] );
+	}
+
+	public function test_a_plugin_not_registered_adds_its_own(): void {
+		Links::add(
+			$this->plugin_file( 'own' ),
+			[ 'settings' => 'https://example.test/settings' ],
+			[ 'docs' => 'https://example.test/docs' ]
+		);
+
+		$this->assertSame(
+			[ 'settings' => '<a href="https://example.test/settings">Settings</a>', 'deactivate' => 'Deactivate' ],
+			apply_filters( 'plugin_action_links_own/own.php', [ 'deactivate' => 'Deactivate' ] )
+		);
+		$this->assertSame(
+			[ '<a href="https://example.test/docs" target="_blank" rel="noopener noreferrer">Docs</a>' ],
+			apply_filters( 'plugin_row_meta', [], 'own/own.php' )
+		);
+		$this->assertSame( 0, $this->callbacks( 'network_admin_plugin_action_links_own/own.php' ) );
+	}
+
+	public function test_lists_given_as_closures_are_asked_as_the_row_is_drawn(): void {
+		$state = 'new';
+
+		Links::add(
+			$this->plugin_file( 'lazy' ),
+			static function () use ( &$state ): array {
+				return 'new' === $state
+					? [ 'setup' => 'https://example.test/setup' ]
+					: [ 'settings' => 'https://example.test/settings' ];
+			},
+			static fn(): array => [ 'support' => 'https://example.test/support' ],
+			true
+		);
+
+		$this->assertSame( [ 'setup' ], array_keys( apply_filters( 'plugin_action_links_lazy/lazy.php', [] ) ) );
+
+		$state = 'done';
+
+		$this->assertSame( [ 'settings' ], array_keys( apply_filters( 'plugin_action_links_lazy/lazy.php', [] ) ) );
+		$this->assertSame( [ 'settings' ], array_keys( apply_filters( 'network_admin_plugin_action_links_lazy/lazy.php', [] ) ) );
+		$this->assertCount( 1, apply_filters( 'plugin_row_meta', [], 'lazy/lazy.php' ) );
+	}
+
+	public function test_a_registered_plugin_may_give_its_links_as_a_closure(): void {
+		$this->load( [ 'plugin_links' => static fn(): array => [ 'settings' => 'https://example.test/settings' ] ] );
+
+		$this->assertSame( [ 'settings' ], array_keys( apply_filters( 'plugin_action_links_linked/linked.php', [] ) ) );
 	}
 }

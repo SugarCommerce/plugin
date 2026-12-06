@@ -245,6 +245,24 @@ in it (`Sites [old]`) is read literally rather than as a pattern.
 before `init`. A link may also take `style`. Links opening a new tab get
 `rel="noopener noreferrer"`.
 
+Either list may be a closure, asked as the row is drawn -- for an address
+from functions not loaded when the plugin registers, or a link that depends
+on where things stand:
+
+```php
+'plugin_links' => static fn() => my_plugin_is_set_up()
+	? [ 'settings' => my_plugin_settings_url() ]
+	: [ 'setup' => [ 'url' => my_plugin_setup_url(), 'text' => __( 'Set up', 'my-plugin' ) ] ],
+```
+
+A plugin that does not boot through `Plugin` adds its own:
+
+```php
+use SugarCommerce\Plugin\Links;
+
+Links::add( __FILE__, $actions, $meta );                 // either may be a closure; a fourth `true` for the network admin
+```
+
 ## Notices
 
 ```php
