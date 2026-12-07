@@ -17,6 +17,8 @@ namespace SugarCommerce\Plugin;
  * the namespace it was compiled under: two plugins bundling it then register
  * two sets, not one shared set. Every package that does so asks this class,
  * so they all name a build the same way.
+ *
+ * @since 1.0.0
  */
 final class Build {
 
@@ -44,6 +46,7 @@ final class Build {
 	 *                      rewrites a namespace it finds in a string.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function name( string $under, int $depth ): string {
 		$under = array_values( array_filter( explode( '\\', $under ), 'strlen' ) );
@@ -90,6 +93,7 @@ final class Build {
 	 *                         Strauss has no namespace to find in the string.
 	 *
 	 * @return string The class's full name, without a leading backslash.
+	 * @since 1.0.0
 	 */
 	public static function sibling( string $under, int $depth, string $relative ): string {
 		$under = array_values( array_filter( explode( '\\', $under ), 'strlen' ) );

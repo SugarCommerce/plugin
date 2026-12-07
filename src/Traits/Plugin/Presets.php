@@ -14,8 +14,6 @@ namespace SugarCommerce\Plugin\Traits\Plugin;
 
 
 /**
- * Trait Presets
- *
  * Registering an add-on for EDD or WooCommerce, or a network-wide plugin, with that platform's requirements and hooks already set.
  *
  * @since 1.0.0
@@ -35,6 +33,7 @@ trait Presets {
 	 * @param array<string, mixed> $config    Merged over the defaults.
 	 *
 	 * @return Plugin|null
+	 * @since 1.0.0
 	 */
 	public static function edd( string $file, callable $bootstrap, array $config = [] ): ?self {
 		return self::register(
@@ -66,6 +65,7 @@ trait Presets {
 	 * @param array<string, mixed> $config    Merged over the defaults.
 	 *
 	 * @return Plugin|null
+	 * @since 1.0.0
 	 */
 	public static function woocommerce( string $file, callable $bootstrap, array $config = [] ): ?self {
 		return self::register(
@@ -102,6 +102,7 @@ trait Presets {
 	 * @param array<string, mixed> $config    See the README.
 	 *
 	 * @return Plugin|null
+	 * @since 1.0.0
 	 */
 	public static function network( string $file, callable $bootstrap, array $config = [] ): ?self {
 		$config['network'] = true;
@@ -126,6 +127,7 @@ trait Presets {
 	 * @param array<string, mixed> $config   Caller configuration, which wins.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	public static function merge_config( array $defaults, array $config ): array {
 		foreach ( $defaults as $key => $value ) {

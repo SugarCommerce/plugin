@@ -34,6 +34,8 @@ use WP_REST_Request;
  * `POST {namespace}/{id}/notices/{notice}/dismissal` -- its namespace named
  * from the build, `sugarcommerce-plugin/v1` unprefixed, so two bundled
  * copies never answer each other's.
+ *
+ * @since 1.0.0
  */
 final class Notices {
 
@@ -41,6 +43,7 @@ final class Notices {
 	 * Notices for a loaded plugin.
 	 *
 	 * @param Plugin $plugin The plugin.
+	 * @since 1.0.0
 	 */
 	public function __construct( private Plugin $plugin ) {}
 
@@ -48,6 +51,7 @@ final class Notices {
 	 * Hook the notices and their dismissal.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function hook(): void {
 		add_action( 'admin_notices', [ $this, 'render' ] );
@@ -63,6 +67,7 @@ final class Notices {
 	 * The REST namespace, named from the build this copy belongs to.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function rest_namespace(): string {
 		$build = Build::name( __NAMESPACE__, 2 );
@@ -76,6 +81,7 @@ final class Notices {
 	 * @param string $notice The notice's id.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function path( string $notice ): string {
 		return '/' . self::rest_namespace() . '/' . $this->plugin->id() . '/notices/' . sanitize_key( $notice ) . '/dismissal';
@@ -85,6 +91,7 @@ final class Notices {
 	 * Register the dismissal route. Hooked on rest_api_init.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_route(): void {
 		register_rest_route(
@@ -111,6 +118,7 @@ final class Notices {
 	 * @param string $notice The notice's id.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function dismissed_key( string $notice ): string {
 		return $this->plugin->id() . '_notice_dismissed_' . $notice;
@@ -122,6 +130,7 @@ final class Notices {
 	 * @param string $notice The notice's id.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function shown_key( string $notice ): string {
 		return $this->plugin->id() . '_notice_shown_' . $notice;
@@ -131,6 +140,7 @@ final class Notices {
 	 * Print each notice that should show on this screen, for this user.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function render(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -164,6 +174,7 @@ final class Notices {
 	 * @param WP_REST_Request $request The request.
 	 *
 	 * @return true|WP_Error
+	 * @since 1.0.0
 	 */
 	public function may_dismiss( WP_REST_Request $request ): true|WP_Error {
 		$notice_id = sanitize_key( (string) $request['notice'] );
@@ -186,6 +197,7 @@ final class Notices {
 	 * @param WP_REST_Request $request The request, allowed by may_dismiss().
 	 *
 	 * @return array{dismissed: bool, notice: string}
+	 * @since 1.0.0
 	 */
 	public function dismiss( WP_REST_Request $request ): array {
 		$notice_id = sanitize_key( (string) $request['notice'] );
@@ -202,6 +214,7 @@ final class Notices {
 	 * The configured notices, by sanitised id.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	private function notices(): array {
 		$notices = [];
@@ -223,6 +236,7 @@ final class Notices {
 	 * @param string               $screen    The current screen's id.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function should_show( string $notice_id, array $notice, string $screen ): bool {
 		if ( ! empty( $notice['capability'] ) && ! current_user_can( (string) $notice['capability'] ) ) {
@@ -267,6 +281,7 @@ final class Notices {
 	 * @param array<string, mixed> $notice    Its configuration.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function print_notice( string $notice_id, array $notice ): void {
 		$message = $notice['message'] ?? '';
@@ -314,6 +329,7 @@ final class Notices {
 	 * `window.SugarCommerceNotices`, never a name two copies share.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function script(): void {
 		static $printed = false;

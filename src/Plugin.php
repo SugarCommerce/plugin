@@ -35,6 +35,8 @@ use SugarCommerce\Plugin\Traits\Plugin\Presets;
  *
  * The EDD, WooCommerce and network presets are Traits/Plugin/Presets; what
  * runs once the requirements are met is Traits/Plugin/Loading.
+ *
+ * @since 1.0.0
  */
 final class Plugin {
 
@@ -56,7 +58,7 @@ final class Plugin {
 	private string $file;
 
 	/**
-	 * `folder/file.php`.
+	 * The plugin's basename, `folder/file.php`, as WordPress names it.
 	 *
 	 * @var string
 	 */
@@ -128,6 +130,7 @@ final class Plugin {
 	 * @param array<string, mixed> $config    See the README.
 	 *
 	 * @return Plugin|null Null when the file is empty.
+	 * @since 1.0.0
 	 */
 	public static function register( string $file, callable $bootstrap, array $config = [] ): ?self {
 		$config['file']      = $file;
@@ -161,6 +164,7 @@ final class Plugin {
 	 * @param string $file The plugin's main file.
 	 *
 	 * @return Plugin|null
+	 * @since 1.0.0
 	 */
 	public static function get( string $file ): ?self {
 		return self::$registered[ plugin_basename( $file ) ] ?? null;
@@ -172,6 +176,7 @@ final class Plugin {
 	 * @param array<string, mixed> $config Needs `file` and `bootstrap`.
 	 *
 	 * @throws InvalidArgumentException Without a file or a callable bootstrap.
+	 * @since 1.0.0
 	 */
 	public function __construct( array $config ) {
 		if ( empty( $config['file'] ) || ! isset( $config['bootstrap'] ) || ! is_callable( $config['bootstrap'] ) ) {
@@ -224,6 +229,7 @@ final class Plugin {
 	 * @param string $basename `folder/file.php`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function id_from( string $basename ): string {
 		$folder = dirname( $basename );
@@ -236,6 +242,7 @@ final class Plugin {
 	 * Hook the check onto `plugins_loaded`, or run it now if that has passed.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function setup(): void {
 		add_action( 'plugins_loaded', [ $this, 'load_textdomain' ], 1 );
@@ -256,6 +263,7 @@ final class Plugin {
 	 * Runs once, however often it is called.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function run(): void {
 		if ( $this->ran ) {
@@ -275,6 +283,7 @@ final class Plugin {
 	 * The requirements and conflicts.
 	 *
 	 * @return Requirements
+	 * @since 1.0.0
 	 */
 	public function requirements(): Requirements {
 		if ( null === $this->requirements ) {
@@ -288,6 +297,7 @@ final class Plugin {
 	 * Whether the requirements held and the plugin loaded.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function loaded(): bool {
 		return $this->loaded;
@@ -297,15 +307,17 @@ final class Plugin {
 	 * The plugin's main file.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function file(): string {
 		return $this->file;
 	}
 
 	/**
-	 * `folder/file.php`.
+	 * The plugin's basename, `folder/file.php`, as WordPress names it.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function basename(): string {
 		return $this->basename;
@@ -315,6 +327,7 @@ final class Plugin {
 	 * The id everything stored or hooked is named from.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function id(): string {
 		return $this->id;
@@ -324,6 +337,7 @@ final class Plugin {
 	 * The configuration, with defaults filled in.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	public function config(): array {
 		return $this->config;
@@ -336,6 +350,7 @@ final class Plugin {
 	 * `woocommerce_compatibility` is not an action but a declaration.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function setup_hooks(): void {
 		foreach ( (array) $this->config['setup_hooks'] as $hook => $callback ) {
@@ -374,6 +389,7 @@ final class Plugin {
 	 * @param array<string, mixed> $config features, compatible, and a callback given the plugin file.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function woocommerce_compatibility( array $config ): void {
 		$file    = $this->file;
@@ -414,6 +430,7 @@ final class Plugin {
 	 * Forget every registration. For tests.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function reset(): void {
 		self::$registered = [];

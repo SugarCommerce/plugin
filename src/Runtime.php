@@ -31,6 +31,8 @@ namespace SugarCommerce\Plugin;
  *
  * The build is read from the subclass's own namespace -- the one thing
  * Strauss does rewrite -- through {@see Build::name()}.
+ *
+ * @since 1.0.0
  */
 abstract class Runtime {
 
@@ -51,6 +53,7 @@ abstract class Runtime {
 	 * The per-build prefix for hooks and keys.
 	 *
 	 * @return string `sugarcommerce_s3` unprefixed; `sugarcart_sugarcommerce_s3` in SugarCart's copy.
+	 * @since 1.0.0
 	 */
 	public static function prefix(): string {
 		return static::prefix_for( static::under() );
@@ -63,6 +66,7 @@ abstract class Runtime {
 	 * prefix -- but must still be this build's own.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function build(): string {
 		return static::build_for( static::under() );
@@ -77,6 +81,7 @@ abstract class Runtime {
 	 * @param string $under A namespace the subclass could be compiled under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function prefix_for( string $under ): string {
 		$build = static::build_for( $under );
@@ -90,6 +95,7 @@ abstract class Runtime {
 	 * @param string $under A namespace the subclass could be compiled under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function build_for( string $under ): string {
 		return Build::name( $under, static::OWN_SEGMENTS );
@@ -101,6 +107,7 @@ abstract class Runtime {
 	 * @param string $name What the hook is for.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function hook( string $name ): string {
 		return static::prefix() . '_' . $name;
@@ -112,6 +119,7 @@ abstract class Runtime {
 	 * @param string $suffix Optional key suffix.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function key( string $suffix = '' ): string {
 		return '' === $suffix ? static::prefix() : static::prefix() . '_' . $suffix;
@@ -123,6 +131,7 @@ abstract class Runtime {
 	 * @param string $suffix Optional handle suffix.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function handle( string $suffix = '' ): string {
 		$base = str_replace( '_', '-', static::prefix() );
@@ -134,6 +143,7 @@ abstract class Runtime {
 	 * The namespace the subclass was compiled under.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function under(): string {
 		$class = static::class;

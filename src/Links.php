@@ -34,6 +34,8 @@ use Closure;
  *
  * A plugin registered with Plugin gets these from its `plugin_links` and
  * `plugin_meta`; any other plugin calls Links::add() itself.
+ *
+ * @since 1.0.0
  */
 final class Links {
 
@@ -44,6 +46,7 @@ final class Links {
 	 * @param array<string, string|array<string, mixed>>|Closure $actions  Beside Deactivate.
 	 * @param array<string, string|array<string, mixed>>|Closure $meta     Under the description.
 	 * @param bool                                               $network  In the network admin too.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private string $basename,
@@ -67,6 +70,7 @@ final class Links {
 	 * @param bool                                               $network In the network admin too.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public static function add( string $file, array|Closure $actions = [], array|Closure $meta = [], bool $network = false ): self {
 		$links = new self( plugin_basename( $file ), $actions, $meta, $network );
@@ -79,6 +83,7 @@ final class Links {
 	 * Hook onto the plugins screen, and the network one for a network plugin.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function hook(): void {
 		if ( [] !== $this->actions ) {
@@ -100,6 +105,7 @@ final class Links {
 	 * @param array<string, string> $links The row's links so far.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public function action_links( $links ): array {
 		return array_merge( $this->build( self::resolve( $this->actions ), '' ), (array) $links );
@@ -112,6 +118,7 @@ final class Links {
 	 * @param string   $plugin_file The row's plugin.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	public function row_meta( $links, $plugin_file ): array {
 		$links = (array) $links;
@@ -129,6 +136,7 @@ final class Links {
 	 * @param array<string, mixed>|Closure $links The links, or what gives them.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private static function resolve( array|Closure $links ): array {
 		return $links instanceof Closure ? (array) $links() : $links;
@@ -141,6 +149,7 @@ final class Links {
 	 * @param string                                     $target     The default target.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	private function build( array $configured, string $target ): array {
 		$links = [];
@@ -178,6 +187,7 @@ final class Links {
 	 * @param string $key  The link's key.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function text( mixed $text, string $key ): string {
 		if ( null === $text || '' === $text ) {
@@ -196,6 +206,7 @@ final class Links {
 	 * @param string $style  Inline styles, if any.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function anchor( string $text, string $url, string $target, string $style ): string {
 		$attributes = '';

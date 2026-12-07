@@ -23,6 +23,8 @@ use WP_Error;
  * str_starts_with(). A host too old for the plugin then sees the notice
  * naming the version it needs, instead of a parse error and a white screen.
  * tests/BootPathTest.php holds the line.
+ *
+ * @since 1.0.0
  */
 final class Requirements {
 
@@ -68,6 +70,7 @@ final class Requirements {
 	 *
 	 * @param array<string, string|array<string, mixed>> $requirements A minimum version, or a configuration.
 	 * @param array<string, string|array<string, mixed>> $conflicts    A plugin file, or a configuration.
+	 * @since 1.0.0
 	 */
 	public function __construct( array $requirements = [], array $conflicts = [] ) {
 		foreach ( $requirements as $id => $requirement ) {
@@ -86,6 +89,7 @@ final class Requirements {
 	 * '10.3'`. Anything else needs a `check` and a `type` of its own.
 	 *
 	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
 	 */
 	public static function known(): array {
 		return [
@@ -136,6 +140,7 @@ final class Requirements {
 	 * @param string|array<string, mixed> $args A minimum version, or name, minimum, check, type, exists, current.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function add_requirement( string $id, $args ): void {
 		if ( ! is_array( $args ) ) {
@@ -173,6 +178,7 @@ final class Requirements {
 	 * @param string|array<string, mixed> $args A plugin file, or name, plugin, check, type, message, action, condition.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function add_conflict( string $id, $args ): void {
 		if ( ! is_array( $args ) ) {
@@ -211,6 +217,7 @@ final class Requirements {
 	 * WordPress can (in the admin); anywhere else it blocks loading.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function met(): bool {
 		$this->check();
@@ -247,6 +254,7 @@ final class Requirements {
 	 * `<strong>` around the name and versions, escaped already.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	public function errors(): WP_Error {
 		if ( count( $this->requirement_results ) !== count( $this->requirements ) || count( $this->conflict_results ) !== count( $this->conflicts ) ) {
@@ -274,6 +282,7 @@ final class Requirements {
 	 * What the last check found for each requirement.
 	 *
 	 * @return array<string, array{name: string, minimum: string, exists: bool, current: string|false, met: bool}>
+	 * @since 1.0.0
 	 */
 	public function requirements(): array {
 		$this->check();
@@ -294,6 +303,7 @@ final class Requirements {
 	 * What the last check found for each conflict.
 	 *
 	 * @return array<string, array{name: string, exists: bool, current: string|false, conflict: bool}>
+	 * @since 1.0.0
 	 */
 	public function conflicts(): array {
 		$this->check();
@@ -311,6 +321,7 @@ final class Requirements {
 	 * Check every requirement and conflict.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function check(): void {
 		$this->requirement_results = [];
@@ -365,6 +376,7 @@ final class Requirements {
 	 * @param array<string, mixed> $properties Its configuration.
 	 *
 	 * @return array{exists: bool, version: string|false}
+	 * @since 1.0.0
 	 */
 	private function find( array $properties ): array {
 		$exists  = false;
@@ -403,6 +415,7 @@ final class Requirements {
 	 * @param string $type  constant, function, function_with_args, class, plugin_active, callback or auto.
 	 *
 	 * @return array{exists: bool, version: mixed}
+	 * @since 1.0.0
 	 */
 	private static function find_by_type( $check, string $type ): array {
 		$exists  = false;
@@ -487,6 +500,7 @@ final class Requirements {
 	 * @param mixed $value The value.
 	 *
 	 * @return mixed
+	 * @since 1.0.0
 	 */
 	private static function value( $value ) {
 		return ! is_string( $value ) && is_callable( $value ) ? call_user_func( $value ) : $value;
@@ -499,6 +513,7 @@ final class Requirements {
 	 * @param string       $minimum What was asked for.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function minimum_met( $current, string $minimum ): bool {
 		// Nothing was asked for, so presence is the whole requirement. This is
@@ -531,6 +546,7 @@ final class Requirements {
 	 * @param string $other   The version it is compared with.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function without_zeros( string $version, string $other ): string {
 		$plain = '/^\d+(\.\d+)*$/';
@@ -549,6 +565,7 @@ final class Requirements {
 	 * @param array<string, mixed> $result      What the check found.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function unmet_description( array $requirement, array $result ): string {
 		$name    = esc_html( (string) self::value( $requirement['name'] ) );
@@ -588,6 +605,7 @@ final class Requirements {
 	 * @param array<string, mixed> $conflict Its configuration.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function conflict_description( array $conflict ): string {
 		$message = self::value( $conflict['message'] );

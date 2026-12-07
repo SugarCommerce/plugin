@@ -28,6 +28,8 @@ namespace SugarCommerce\Plugin;
  * own files: it cannot serve a package bundled into a theme, and its caller
  * has to know how deep below the package root it sits, which a Strauss copy
  * changes. Every SugarCommerce package asks this instead of keeping a copy.
+ *
+ * @since 1.0.0
  */
 final class Assets {
 
@@ -60,6 +62,7 @@ final class Assets {
 	 * @param array<string, mixed>|bool $args `in_footer` as a bool, or `in_footer` and `strategy` ('defer', 'async').
 	 *
 	 * @return bool False when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function enqueue_script( string $handle, string $calling_file, string $file, array $deps = [], string|bool|null $ver = false, array|bool $args = true ): bool {
 		if ( ! self::register_script( $handle, $calling_file, $file, $deps, $ver, $args ) ) {
@@ -82,6 +85,7 @@ final class Assets {
 	 * @param string           $media        The media it is for.
 	 *
 	 * @return bool False when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function enqueue_style( string $handle, string $calling_file, string $file, array $deps = [], string|bool|null $ver = false, string $media = 'all' ): bool {
 		if ( ! self::register_style( $handle, $calling_file, $file, $deps, $ver, $media ) ) {
@@ -104,6 +108,7 @@ final class Assets {
 	 * @param array<string, mixed>|bool $args         `in_footer` as a bool, or `in_footer` and `strategy`.
 	 *
 	 * @return bool False when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function register_script( string $handle, string $calling_file, string $file, array $deps = [], string|bool|null $ver = false, array|bool $args = true ): bool {
 		$asset = self::resolve( $calling_file, $file );
@@ -131,6 +136,7 @@ final class Assets {
 	 * @param string $entry        The entry's name, as the build was given it.
 	 *
 	 * @return array{dependencies: string[], version: string|bool}|null Null when the entry was never built.
+	 * @since 1.0.0
 	 */
 	public static function built_manifest( string $calling_file, string $entry ): ?array {
 		$path = self::path( $calling_file, 'build/' . sanitize_key( $entry ) . '.asset.php' );
@@ -169,6 +175,7 @@ final class Assets {
 	 * @param array<string, mixed>|bool $args         `in_footer` as a bool, or `in_footer` and `strategy`.
 	 *
 	 * @return bool False when the entry was never built.
+	 * @since 1.0.0
 	 */
 	public static function register_built_script( string $handle, string $calling_file, string $entry, array $deps = [], array|bool $args = true ): bool {
 		$manifest = self::built_manifest( $calling_file, $entry );
@@ -207,6 +214,7 @@ final class Assets {
 	 * @param array<string, mixed>|bool $args         `in_footer` as a bool, or `in_footer` and `strategy`.
 	 *
 	 * @return bool False when the entry was never built.
+	 * @since 1.0.0
 	 */
 	public static function enqueue_built_script( string $handle, string $calling_file, string $entry, array $deps = [], array|bool $args = true ): bool {
 		if ( ! self::register_built_script( $handle, $calling_file, $entry, $deps, $args ) ) {
@@ -229,6 +237,7 @@ final class Assets {
 	 * @param string           $media        The media it is for.
 	 *
 	 * @return bool False when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function register_style( string $handle, string $calling_file, string $file, array $deps = [], string|bool|null $ver = false, string $media = 'all' ): bool {
 		$asset = self::resolve( $calling_file, $file );
@@ -249,6 +258,7 @@ final class Assets {
 	 * @param string $file         The path within `assets/`.
 	 *
 	 * @return string|null Null when the file is not there or has no URL.
+	 * @since 1.0.0
 	 */
 	public static function url( string $calling_file, string $file ): ?string {
 		return self::resolve( $calling_file, $file )['file_url'] ?? null;
@@ -261,6 +271,7 @@ final class Assets {
 	 * @param string $file         The path within `assets/`.
 	 *
 	 * @return string|null Null when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function path( string $calling_file, string $file ): ?string {
 		return self::resolve( $calling_file, $file )['file_path'] ?? null;
@@ -278,6 +289,7 @@ final class Assets {
 	 * @param string $file         The path within `assets/`.
 	 *
 	 * @return string|false False when the file is not there.
+	 * @since 1.0.0
 	 */
 	public static function contents( string $calling_file, string $file ): string|false {
 		$path = self::path( $calling_file, $file );
@@ -293,6 +305,7 @@ final class Assets {
 	 * @param string $file         The path within `assets/`.
 	 *
 	 * @return array{path: string, url: string, file_path: string, file_url: string}|null
+	 * @since 1.0.0
 	 */
 	public static function resolve( string $calling_file, string $file ): ?array {
 		// The path is meant to come from the developer, but a plugin that
@@ -328,6 +341,7 @@ final class Assets {
 	 * @param string $calling_file __FILE__ of any file in the package.
 	 *
 	 * @return array{path: string, url: string}|null Null when the package has no assets folder, or it has no URL.
+	 * @since 1.0.0
 	 */
 	public static function locate( string $calling_file ): ?array {
 		if ( array_key_exists( $calling_file, self::$cache ) ) {
@@ -367,6 +381,7 @@ final class Assets {
 	 * @param string $path An absolute path.
 	 *
 	 * @return string|null Null when the path is not anywhere WordPress serves.
+	 * @since 1.0.0
 	 */
 	public static function path_to_url( string $path ): ?string {
 		$path = wp_normalize_path( $path );
@@ -433,6 +448,7 @@ final class Assets {
 	 * Forget every folder found. For tests, and after moving things on disk.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function clear_cache(): void {
 		self::$cache = [];
@@ -454,6 +470,7 @@ final class Assets {
 	 * @param string $calling_file A file in the package.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	private static function package_root( string $calling_file ): ?string {
 		$dir = dirname( $calling_file );
@@ -488,6 +505,7 @@ final class Assets {
 	 * @param string $base_url The base folder's URL.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	private static function url_within( string $path, string $base, string $base_url ): ?string {
 		$base = rtrim( $base, '/' );
@@ -505,6 +523,7 @@ final class Assets {
 	 * @param string $file The path within `assets/`.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private static function stays_within( string $file ): bool {
 		if ( str_contains( $file, "\0" ) ) {
@@ -521,6 +540,7 @@ final class Assets {
 	 * @param string|bool|null $ver  What was asked for.
 	 *
 	 * @return string|bool|null
+	 * @since 1.0.0
 	 */
 	private static function version( string $path, string|bool|null $ver ): string|bool|null {
 		if ( false !== $ver ) {
@@ -542,6 +562,7 @@ final class Assets {
 	 * @param array<string, mixed>|bool $args What was asked for.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private static function script_args( array|bool $args ): array {
 		if ( is_bool( $args ) ) {

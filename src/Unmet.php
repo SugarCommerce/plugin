@@ -19,6 +19,8 @@ namespace SugarCommerce\Plugin;
  *
  * Parses on PHP 7.4, like Plugin and Requirements: it is what an old host
  * is meant to see.
+ *
+ * @since 1.0.0
  */
 final class Unmet {
 
@@ -33,6 +35,7 @@ final class Unmet {
 	 * Explain a plugin that did not load.
 	 *
 	 * @param Plugin $plugin The plugin.
+	 * @since 1.0.0
 	 */
 	public function __construct( Plugin $plugin ) {
 		$this->plugin = $plugin;
@@ -42,6 +45,7 @@ final class Unmet {
 	 * Hook onto the plugins screen.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function hook(): void {
 		$basename = $this->plugin->basename();
@@ -58,6 +62,7 @@ final class Unmet {
 	 * Only on the plugins screen, which is the only place the rows are.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function styles(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
@@ -81,6 +86,7 @@ final class Unmet {
 	 * The row beneath the plugin's, listing what failed.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function row(): void {
 		$config  = $this->plugin->config();
@@ -121,6 +127,7 @@ final class Unmet {
 	 * @param array<string, string> $links The row's links so far.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public function action_links( $links ): array {
 		$links  = (array) $links;
@@ -151,6 +158,7 @@ final class Unmet {
 	 * The class the rows are styled by: `{css_class_prefix}-{folder}`.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function css_class(): string {
 		return sanitize_html_class( $this->plugin->config()['css_class_prefix'] . '-' . dirname( $this->plugin->basename() ) );

@@ -17,8 +17,6 @@ use SugarCommerce\Plugin\Notices;
 use SugarCommerce\Plugin\Slurp;
 
 /**
- * Trait Loading
- *
  * What happens once the requirements are met: translations, the plugin's own files, its constants and the header values they come from.
  *
  * @since 1.0.0
@@ -33,6 +31,7 @@ trait Loading {
 	 * `callback` to do the loading itself, given the plugin's folder.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function load_textdomain(): void {
 		load_plugin_textdomain( 'sugarcommerce' );
@@ -68,6 +67,7 @@ trait Loading {
 	 * @param string $path Absolute path.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function require_path( string $path ): void {
 		if ( is_dir( $path ) ) {
@@ -81,6 +81,7 @@ trait Loading {
 	 * Load the plugin: files, constants, bootstrap, hooks, links, notices.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function load(): void {
 		$this->loaded = true;
@@ -139,6 +140,7 @@ trait Loading {
 	 * @param mixed $links `plugin_links` or `plugin_meta`.
 	 *
 	 * @return array<string, mixed>|\Closure
+	 * @since 1.0.0
 	 */
 	private static function links( $links ) {
 		return $links instanceof \Closure ? $links : (array) $links;
@@ -153,6 +155,7 @@ trait Loading {
 	 * defined is left alone.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function define_constants(): void {
 		$constants = $this->config['constants'];
@@ -211,6 +214,7 @@ trait Loading {
 	 * @param string $fallback When the header names no minimum.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function header_requires_wp( string $file, string $fallback ): string {
 		if ( ! is_readable( $file ) ) {
@@ -233,6 +237,7 @@ trait Loading {
 	 * not load a text domain early.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function header_version(): string {
 		if ( ! function_exists( 'get_plugin_data' ) ) {

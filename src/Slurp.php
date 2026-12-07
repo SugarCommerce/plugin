@@ -23,6 +23,8 @@ namespace SugarCommerce\Plugin;
  * back -- creation order on APFS, hashed elsewhere -- so a class that extends
  * another in the same folder loads cleanly on one machine and fatals on the
  * next. Files here are always loaded in name order, which you control.
+ *
+ * @since 1.0.0
  */
 final class Slurp {
 
@@ -50,6 +52,7 @@ final class Slurp {
 	 *                          its subdirectories.
 	 *
 	 * @return string[] Absolute paths of the files that were included, in order.
+	 * @since 1.0.0
 	 */
 	public static function dir( string $dir, bool $recursive = false ): array {
 		$loaded = [];
@@ -72,6 +75,7 @@ final class Slurp {
 	 * @param bool               $recursive Descend into subdirectories.
 	 *
 	 * @return string[] Absolute paths of the files that were included, in order.
+	 * @since 1.0.0
 	 */
 	public static function dirs( array $dirs, bool $recursive = false ): array {
 		$loaded = [];
@@ -95,6 +99,7 @@ final class Slurp {
 	 * @param bool   $recursive Descend into subdirectories.
 	 *
 	 * @return string[] Absolute paths, sorted.
+	 * @since 1.0.0
 	 */
 	public static function files( string $dir, bool $recursive = false ): array {
 		$dir = rtrim( $dir, '/\\' );
