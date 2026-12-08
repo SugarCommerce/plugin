@@ -43,7 +43,7 @@ trait Presets {
 				[
 					'requirements' => [
 						'php'                    => '8.3',
-						'wp'                     => self::header_requires_wp( $file, '7.1' ),
+						'wp'                     => self::header_requires_wp( $file, '7.2' ),
 						'easy-digital-downloads' => '3.6.1',
 					],
 					'priority'     => 99,
@@ -75,7 +75,7 @@ trait Presets {
 				[
 					'requirements' => [
 						'php'         => '8.3',
-						'wp'          => '7.1',
+						'wp'          => '7.2',
 						'woocommerce' => '10.3.5',
 					],
 					'setup_hooks'  => [

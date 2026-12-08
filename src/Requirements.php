@@ -64,7 +64,7 @@ final class Requirements {
 	 * Requirements and conflicts, each by id.
 	 *
 	 *     new Requirements(
-	 *         [ 'php' => '8.3', 'wp' => '7.1', 'easy-digital-downloads' => '3.6.1' ],
+	 *         [ 'php' => '8.3', 'wp' => '7.2', 'easy-digital-downloads' => '3.6.1' ],
 	 *         [ 'my-plugin-lite' => 'my-plugin-lite/my-plugin-lite.php' ]
 	 *     );
 	 *

@@ -66,7 +66,7 @@ function pl_reset(): void {
 		'user'        => 1,
 		'active'      => [],
 		'deactivated' => [],
-		'wp_version'  => '7.1',
+		'wp_version'  => '7.2',
 		'screen'      => null,
 		'textdomains' => [],
 		'activation'  => [],

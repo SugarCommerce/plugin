@@ -347,7 +347,7 @@ final class PluginTest extends PluginTestCase {
 	public function test_the_edd_preset_falls_back_without_a_header_minimum(): void {
 		$requirements = Plugin::edd( $this->plugin_file( 'edd-no-header' ), static function () {} )->config()['requirements'];
 
-		$this->assertSame( '7.1', $requirements['wp'] );
+		$this->assertSame( '7.2', $requirements['wp'] );
 	}
 
 	public function test_the_edd_preset(): void {

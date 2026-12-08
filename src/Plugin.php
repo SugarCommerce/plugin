@@ -119,7 +119,7 @@ final class Plugin {
 	 *     Plugin::register( __FILE__, static function () {
 	 *         MyPlugin::init();
 	 *     }, [
-	 *         'requirements' => [ 'php' => '8.3', 'wp' => '7.1' ],
+	 *         'requirements' => [ 'php' => '8.3', 'wp' => '7.2' ],
 	 *     ] );
 	 *
 	 * Registering the same file twice hands back the first registration and

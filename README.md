@@ -320,7 +320,7 @@ Plugin::woocommerce( __FILE__, $boot, $config );  // WooCommerce 10.3.5; plugins
 Plugin::network( __FILE__, $boot, $config );      // links and notices in the network admin too
 ```
 
-Each preset asks for PHP 8.3 and WordPress 7.1, except that `edd()` takes
+Each preset asks for PHP 8.3 and WordPress 7.2, except that `edd()` takes
 WordPress from the plugin header's `Requires at least` when it has one. The caller's
 configuration is merged over it key by key (`Plugin::merge_config()`), so
 `'requirements' => [ 'wp' => '6.7.1' ]` changes WordPress and keeps the rest.
@@ -488,7 +488,7 @@ S3, storage and storage-browser are built on it.
 ## Requirements
 
 * PHP 8.3 or later (the boot path parses on 7.4, see above)
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 
 ## License
 
