@@ -225,6 +225,23 @@ load. Declare classes and functions in them and hook from a bootstrap that
 runs afterwards. `scandir()` is used, not `glob()`, so a path with a bracket
 in it (`Sites [old]`) is read literally rather than as a pattern.
 
+### Classes, for a plugin with no Composer autoloader
+
+An add-on that bundles nothing -- because the plugin it extends bundles
+everything -- has no `vendor/autoload.php` to load its own classes.
+`Autoloader` is PSR-4 for one namespace from one folder:
+
+```php
+use SugarCommerce\Plugin\Autoloader;
+
+Autoloader::register( 'MyShop\\Gateway\\', __DIR__ . '/src' );   // MyShop\Gateway\Admin\Screen is src/Admin/Screen.php
+```
+
+A class outside the namespace, or with no file, is passed on to the next
+loader; a name that climbs out of the folder (`..`) loads nothing. The same
+pair registered twice is one loader, and a folder that is not there is
+refused (`false`).
+
 ## Links on the plugins screen
 
 ```php
