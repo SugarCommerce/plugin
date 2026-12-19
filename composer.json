@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/plugin",
-  "description": "Boot a WordPress plugin only when its PHP, WordPress and plugin requirements are met, say plainly when they are not, and enqueue the CSS and JavaScript a Composer package ships.",
+  "description": "Start a WordPress plugin only when its requirements are met.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/plugin",
