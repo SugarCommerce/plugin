@@ -79,7 +79,7 @@ $plugin->id();                         // 'my_plugin', from the folder
 Plugin::get( __FILE__ );               // the same object, from anywhere
 ```
 
-## Requirements
+## Declaring requirements
 
 A known dependency needs only its minimum:
 

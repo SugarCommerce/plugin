@@ -3,7 +3,7 @@
   "description": "Start a WordPress plugin only when its requirements are met.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/plugin",
+  "homepage": "https://github.com/SugarCommerce/plugin",
   "authors": [
     {
       "name": "David Sherlock",
@@ -29,8 +29,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/sugarcommerce/plugin/issues",
-    "source": "https://github.com/sugarcommerce/plugin"
+    "issues": "https://github.com/SugarCommerce/plugin/issues",
+    "source": "https://github.com/SugarCommerce/plugin"
   },
   "keywords": [
     "wordpress",
