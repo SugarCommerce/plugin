@@ -366,6 +366,20 @@ final class PluginTest extends PluginTestCase {
 		$this->assertArrayHasKey( 99, $GLOBALS['pl']['hooks']['plugins_loaded'] );
 	}
 
+	public function test_the_affiliatewp_preset(): void {
+		$config = Plugin::affiliatewp( $this->plugin_file( 'affwp-thing' ), static function () {}, [ 'requirements' => [ 'affiliate-wp' => '3.0.4' ] ] )->config();
+
+		$this->assertSame( 10, $config['priority'] );
+		$this->assertSame(
+			[
+				'php'          => '8.3',
+				'wp'           => '7.2',
+				'affiliate-wp' => '3.0.4',
+			],
+			$config['requirements']
+		);
+	}
+
 	public function test_the_woocommerce_preset_declares_compatibility_before_woocommerce_init(): void {
 		$plugin = Plugin::woocommerce( $this->plugin_file( 'wc-thing' ), static function () {}, [ 'requirements' => [ 'woocommerce' => '' ] ] );
 

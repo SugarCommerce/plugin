@@ -118,6 +118,11 @@ final class Requirements {
 				'check' => 'ELEMENTOR_VERSION',
 				'type'  => 'constant',
 			],
+			'affiliate-wp'           => [
+				'name'  => 'AffiliateWP',
+				'check' => 'AFFILIATEWP_VERSION',
+				'type'  => 'constant',
+			],
 			'sugarcart'              => [
 				'name'  => 'SugarCart',
 				'check' => 'SUGARCART_VERSION',

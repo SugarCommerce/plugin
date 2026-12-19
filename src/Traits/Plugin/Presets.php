@@ -1,6 +1,6 @@
 <?php
 /**
- * Registering an add-on for EDD or WooCommerce, or a network-wide plugin, with that platform's requirements and hooks already set.
+ * Registering an add-on for EDD, WooCommerce or AffiliateWP, or a network-wide plugin, with that platform's requirements and hooks already set.
  *
  * @package   SugarCommerce\Plugin
  * @copyright Copyright (c) 2026, ArrayPress Limited
@@ -14,7 +14,7 @@ namespace SugarCommerce\Plugin\Traits\Plugin;
 
 
 /**
- * Registering an add-on for EDD or WooCommerce, or a network-wide plugin, with that platform's requirements and hooks already set.
+ * Registering an add-on for EDD, WooCommerce or AffiliateWP, or a network-wide plugin, with that platform's requirements and hooks already set.
  *
  * @since 1.0.0
  */
@@ -85,6 +85,37 @@ trait Presets {
 						],
 					],
 					'priority'     => 20,
+				],
+				$config
+			)
+		);
+	}
+
+	/**
+	 * Register an AffiliateWP add-on.
+	 *
+	 * Requires AffiliateWP 3.0 (its settings sections, referral sections and
+	 * status hooks). AffiliateWP loads with its plugin file, so the usual
+	 * check at `plugins_loaded` 10 already sees its version.
+	 *
+	 * @param string               $file      The plugin's main file.
+	 * @param callable             $bootstrap What starts the plugin.
+	 * @param array<string, mixed> $config    Merged over the defaults.
+	 *
+	 * @return Plugin|null
+	 * @since 1.0.0
+	 */
+	public static function affiliatewp( string $file, callable $bootstrap, array $config = [] ): ?self {
+		return self::register(
+			$file,
+			$bootstrap,
+			self::merge_config(
+				[
+					'requirements' => [
+						'php'          => '8.3',
+						'wp'           => '7.2',
+						'affiliate-wp' => '3.0',
+					],
 				],
 				$config
 			)

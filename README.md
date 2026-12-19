@@ -21,7 +21,7 @@ URL of a file inside my own package, wherever Composer or Strauss put it?
 ## Features
 
 * Boot only when the PHP and WordPress versions are high enough
-* Require another plugin -- EDD, WooCommerce, SugarCart -- at a version
+* Require another plugin -- EDD, WooCommerce, AffiliateWP, SugarCart -- at a version
 * Turn a plugin's row red and list what failed, rather than white-screening
 * Switch off, or refuse to run beside, a conflicting plugin
 * Define the usual `MYPLUGIN_PLUGIN_DIR`-style constants and load the text domain
@@ -87,7 +87,7 @@ A known dependency needs only its minimum:
 'requirements' => [
 	'php'                    => '8.3',
 	'wp'                     => '7.1',
-	'easy-digital-downloads' => '3.6.1',  // also woocommerce, elementor, sugarcart, advanced-custom-fields
+	'easy-digital-downloads' => '3.6.1',  // also woocommerce, affiliate-wp, elementor, sugarcart, advanced-custom-fields
 ],
 ```
 
@@ -317,6 +317,7 @@ call a notice `welcome` keep separate dismissals:
 ```php
 Plugin::edd( __FILE__, $boot, $config );          // EDD 3.6.1; checks at plugins_loaded 99, after EDD's loader (98)
 Plugin::woocommerce( __FILE__, $boot, $config );  // WooCommerce 10.3.5; plugins_loaded 20; declares HPOS compatibility
+Plugin::affiliatewp( __FILE__, $boot, $config );  // AffiliateWP 3.0
 Plugin::network( __FILE__, $boot, $config );      // links and notices in the network admin too
 ```
 

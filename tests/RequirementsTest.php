@@ -107,6 +107,7 @@ final class RequirementsTest extends TestCase {
 	public function test_a_known_dependency_needs_only_its_minimum(): void {
 		$this->assertFalse( ( new Requirements( [ 'woocommerce' => '10.0' ] ) )->met(), 'WooCommerce is not loaded.' );
 		$this->assertArrayHasKey( 'sugarcart', Requirements::known() );
+		$this->assertSame( 'AFFILIATEWP_VERSION', Requirements::known()['affiliate-wp']['check'] );
 	}
 
 	public function test_a_missing_constant_is_unmet(): void {
