@@ -248,12 +248,18 @@ final class AssetsTest extends TestCase {
 	 */
 	public function test_script_arguments(): void {
 		Assets::register_script( 'a', self::nested(), 'js/thing.js', [], '1.2', false );
-		Assets::register_script( 'b', self::nested(), 'js/thing.js', [], null, [ 'strategy' => 'defer', 'in_footer' => false ] );
+		Assets::register_script( 'b', self::nested(), 'js/thing.js', [], null, [
+			'strategy' => 'defer',
+			'in_footer' => false,
+		] );
 		Assets::register_script( 'c', self::nested(), 'js/thing.js', [], '1', [ 'strategy' => 'eager' ] );
 
 		$this->assertSame( [ 'in_footer' => false ], $GLOBALS['pl']['scripts']['a']['args'] );
 		$this->assertSame( '1.2', $GLOBALS['pl']['scripts']['a']['ver'] );
-		$this->assertSame( [ 'in_footer' => false, 'strategy' => 'defer' ], $GLOBALS['pl']['scripts']['b']['args'] );
+		$this->assertSame( [
+			'in_footer' => false,
+			'strategy' => 'defer',
+		], $GLOBALS['pl']['scripts']['b']['args'] );
 		$this->assertNull( $GLOBALS['pl']['scripts']['b']['ver'], 'A null version (no query string) was replaced.' );
 		$this->assertSame( [ 'in_footer' => true ], $GLOBALS['pl']['scripts']['c']['args'] );
 		$this->assertSame( [], $GLOBALS['pl']['enqueued'] );
@@ -297,7 +303,10 @@ final class AssetsTest extends TestCase {
 
 		$this->assertSame( [], $GLOBALS['pl']['scripts']['lib-plain']['deps'] );
 		$this->assertSame( 'def456', $GLOBALS['pl']['scripts']['lib-plain']['ver'] );
-		$this->assertSame( [ 'in_footer' => true, 'strategy' => 'defer' ], $GLOBALS['pl']['scripts']['lib-plain']['args'] );
+		$this->assertSame( [
+			'in_footer' => true,
+			'strategy' => 'defer',
+		], $GLOBALS['pl']['scripts']['lib-plain']['args'] );
 		$this->assertSame( [], $GLOBALS['pl']['enqueued'] );
 		$this->assertSame( [], $GLOBALS['pl']['i18n'] );
 	}

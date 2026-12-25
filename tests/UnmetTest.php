@@ -33,7 +33,12 @@ final class UnmetTest extends PluginTestCase {
 	}
 
 	public function test_the_row_lists_what_failed(): void {
-		$this->unmet( [ 'requirements' => [ 'php' => '99.0', 'wp' => '99.0' ] ] );
+		$this->unmet( [
+			'requirements' => [
+				'php' => '99.0',
+				'wp' => '99.0',
+			],
+		] );
 
 		$row = pl_output( static fn() => do_action( 'after_plugin_row_blocked/blocked.php' ) );
 

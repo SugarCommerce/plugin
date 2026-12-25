@@ -449,8 +449,18 @@ final class PluginTest extends PluginTestCase {
 
 	public function test_requirements_the_caller_did_not_mention_are_kept(): void {
 		$merged = Plugin::merge_config(
-			[ 'requirements' => [ 'php' => '7.4', 'wp' => '6.8.4' ] ],
-			[ 'requirements' => [ 'php' => '8.3', 'edd-recurring' => '2.0' ] ]
+			[
+				'requirements' => [
+					'php' => '7.4',
+					'wp' => '6.8.4',
+				],
+			],
+			[
+				'requirements' => [
+					'php' => '8.3',
+					'edd-recurring' => '2.0',
+				],
+			]
 		);
 
 		$this->assertSame(
@@ -465,8 +475,14 @@ final class PluginTest extends PluginTestCase {
 
 	public function test_scalars_are_overridden_and_omissions_survive(): void {
 		$merged = Plugin::merge_config(
-			[ 'priority' => 99, 'textdomain' => 'x' ],
-			[ 'priority' => 5, 'constants' => 'EDD_THING' ]
+			[
+				'priority' => 99,
+				'textdomain' => 'x',
+			],
+			[
+				'priority' => 5,
+				'constants' => 'EDD_THING',
+			]
 		);
 
 		$this->assertSame( 5, $merged['priority'] );
@@ -478,7 +494,12 @@ final class PluginTest extends PluginTestCase {
 	 * The floor a plugin declares over a preset's is the floor enforced.
 	 */
 	public function test_an_overridden_floor_is_enforced(): void {
-		$plugin = Plugin::edd( $this->plugin_file( 'floor' ), static function () {}, [ 'requirements' => [ 'php' => '99.0', 'easy-digital-downloads' => '' ] ] );
+		$plugin = Plugin::edd( $this->plugin_file( 'floor' ), static function () {}, [
+			'requirements' => [
+				'php' => '99.0',
+				'easy-digital-downloads' => '',
+			],
+		] );
 
 		pl_fire( 'plugins_loaded' );
 

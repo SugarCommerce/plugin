@@ -70,7 +70,10 @@ final class NoticesTest extends PluginTestCase {
 		}
 
 		$this->assertTrue( $allowed );
-		$this->assertSame( [ 'dismissed' => true, 'notice' => $notice_id ], call_user_func( $route['callback'], $request ) );
+		$this->assertSame( [
+			'dismissed' => true,
+			'notice' => $notice_id,
+		], call_user_func( $route['callback'], $request ) );
 
 		return 200;
 	}
@@ -93,7 +96,12 @@ final class NoticesTest extends PluginTestCase {
 	 * wp_admin_notice_args filter reaches it like any core notice.
 	 */
 	public function test_a_notice_goes_through_core(): void {
-		$this->load( [ 'welcome' => [ 'type' => 'warning', 'message' => 'Hi' ] ] );
+		$this->load( [
+			'welcome' => [
+				'type' => 'warning',
+				'message' => 'Hi',
+			],
+		] );
 
 		add_filter(
 			'wp_admin_notice_args',
@@ -108,7 +116,12 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_a_capability_hides_it(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'capability' => 'manage_shop_settings' ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'capability' => 'manage_shop_settings',
+			],
+		] );
 
 		$this->assertSame( '', $this->printed() );
 	}
@@ -117,7 +130,12 @@ final class NoticesTest extends PluginTestCase {
 	 * Screen ids are hyphenated, and either spelling matches.
 	 */
 	public function test_pages_limit_where_it_shows(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'pages' => [ 'plugins', 'edit_download' ] ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'pages' => [ 'plugins', 'edit_download' ],
+			],
+		] );
 
 		$GLOBALS['pl']['screen'] = (object) [ 'id' => 'dashboard' ];
 		$this->assertSame( '', $this->printed() );
@@ -127,7 +145,12 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_show_once_shows_once(): void {
-		$plugin = $this->load( [ 'welcome' => [ 'message' => 'Hi', 'show_once' => true ] ] );
+		$plugin = $this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'show_once' => true,
+			],
+		] );
 
 		$this->assertStringContainsString( 'Hi', $this->printed() );
 		$this->assertSame( '', $this->printed() );
@@ -137,8 +160,14 @@ final class NoticesTest extends PluginTestCase {
 	public function test_show_until_an_option_is_set_or_a_callable_says(): void {
 		$this->load(
 			[
-				'setup' => [ 'message' => 'Set up', 'show_until' => 'option_not_empty:noticed_key' ],
-				'other' => [ 'message' => 'Other', 'show_until' => static fn() => empty( $GLOBALS['pl']['options']['other_done'] ) ],
+				'setup' => [
+					'message' => 'Set up',
+					'show_until' => 'option_not_empty:noticed_key',
+				],
+				'other' => [
+					'message' => 'Other',
+					'show_until' => static fn() => empty( $GLOBALS['pl']['options']['other_done'] ),
+				],
 			]
 		);
 
@@ -152,7 +181,12 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_a_dismissible_notice_carries_its_route_and_the_script(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'dismissible' => true ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'dismissible' => true,
+			],
+		] );
 
 		$output = $this->printed();
 
@@ -173,14 +207,24 @@ final class NoticesTest extends PluginTestCase {
 	 * Through REST, not admin-ajax: nothing listens there any more.
 	 */
 	public function test_there_is_no_ajax_action(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'dismissible' => true ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'dismissible' => true,
+			],
+		] );
 
 		$this->assertFalse( has_action( 'wp_ajax_noticed_dismiss_notice' ) );
 		$this->assertTrue( (bool) has_action( 'rest_api_init' ) );
 	}
 
 	public function test_dismissing_is_remembered_for_the_user(): void {
-		$plugin = $this->load( [ 'welcome' => [ 'message' => 'Hi', 'dismissible' => true ] ] );
+		$plugin = $this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'dismissible' => true,
+			],
+		] );
 
 		$this->assertSame( 200, $this->dismiss( 'noticed', 'welcome' ) );
 		$this->assertTrue( $GLOBALS['pl']['user_meta'][1][ ( new Notices( $plugin ) )->dismissed_key( 'welcome' ) ] );
@@ -195,8 +239,20 @@ final class NoticesTest extends PluginTestCase {
 	 * one show-once flag, and only the first ever showed.
 	 */
 	public function test_two_plugins_do_not_share_a_notice(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'First', 'dismissible' => true, 'show_once' => true ] ], 'first-plugin' );
-		$this->load( [ 'welcome' => [ 'message' => 'Second', 'dismissible' => true, 'show_once' => true ] ], 'second-plugin' );
+		$this->load( [
+			'welcome' => [
+				'message' => 'First',
+				'dismissible' => true,
+				'show_once' => true,
+			],
+		], 'first-plugin' );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Second',
+				'dismissible' => true,
+				'show_once' => true,
+			],
+		], 'second-plugin' );
 
 		$output = $this->printed();
 
@@ -207,8 +263,18 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_dismissing_one_plugins_notice_leaves_anothers(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'First', 'dismissible' => true ] ], 'first-plugin' );
-		$this->load( [ 'welcome' => [ 'message' => 'Second', 'dismissible' => true ] ], 'second-plugin' );
+		$this->load( [
+			'welcome' => [
+				'message' => 'First',
+				'dismissible' => true,
+			],
+		], 'first-plugin' );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Second',
+				'dismissible' => true,
+			],
+		], 'second-plugin' );
 
 		$this->dismiss( 'first_plugin', 'welcome' );
 
@@ -219,7 +285,12 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_a_user_without_the_capability_is_refused(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'dismissible' => true ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'dismissible' => true,
+			],
+		] );
 
 		$GLOBALS['pl']['caps'] = [];
 
@@ -228,7 +299,13 @@ final class NoticesTest extends PluginTestCase {
 	}
 
 	public function test_only_its_own_dismissible_notices_can_be_dismissed(): void {
-		$this->load( [ 'welcome' => [ 'message' => 'Hi', 'dismissible' => true ], 'fixed' => [ 'message' => 'Stays' ] ] );
+		$this->load( [
+			'welcome' => [
+				'message' => 'Hi',
+				'dismissible' => true,
+			],
+			'fixed' => [ 'message' => 'Stays' ],
+		] );
 
 		$this->assertSame( 404, $this->dismiss( 'noticed', 'somebody_elses' ) );
 		$this->assertSame( 404, $this->dismiss( 'noticed', 'fixed' ) );
@@ -245,8 +322,15 @@ final class NoticesTest extends PluginTestCase {
 
 		$this->load(
 			[
-				'shop'  => [ 'message' => 'Shop', 'dismissible' => true, 'capability' => 'manage_shop_settings' ],
-				'admin' => [ 'message' => 'Admin', 'dismissible' => true ],
+				'shop'  => [
+					'message' => 'Shop',
+					'dismissible' => true,
+					'capability' => 'manage_shop_settings',
+				],
+				'admin' => [
+					'message' => 'Admin',
+					'dismissible' => true,
+				],
 			]
 		);
 

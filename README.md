@@ -26,6 +26,7 @@ URL of a file inside my own package, wherever Composer or Strauss put it?
 * Switch off, or refuse to run beside, a conflicting plugin
 * Define the usual `MYPLUGIN_PLUGIN_DIR`-style constants and load the text domain
 * Add Settings and Docs links, and welcome notices users can dismiss
+* Ship translations: near locales read them too, and they fill a language pack's gaps
 * Load a whole folder of PHP files in name order, the same on every server
 * Enqueue a library's own CSS and JavaScript from `vendor/`, prefixed or symlinked
 * Name a bundled copy of a package for the plugin that bundled it
@@ -396,6 +397,25 @@ package bundled into a theme, and each caller has to know how many folders
 below its package root it sits, which a Strauss copy changes. `Assets`
 finds the root by its `composer.json` and maps the path the way
 `plugins_url()` does, so it is right in all of those places.
+
+## Shipping translations
+
+WordPress reads a plugin's own `languages` folder only for the exact locale a
+file is named for, and not at all once a language pack is installed.
+`Translations` reads `{domain}-{locale}.l10n.php` files from it for near
+locales as well (`de_AT` and `de_DE_formal` read `de_DE`; Chinese locales do
+not stand in for each other), and for whatever a language pack leaves out. The
+pack's own words always win.
+
+```php
+use SugarCommerce\Plugin\Translations;
+
+Translations::register( 'my-plugin', __DIR__ . '/languages' );
+```
+
+Call it as the plugin loads; nothing is read until a string is wanted.
+`sugarcommerce/build` writes the files from `.po` (`sugar-build languages
+build`) and checks them.
 
 ## Naming a bundled copy
 

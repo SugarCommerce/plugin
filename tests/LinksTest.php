@@ -89,7 +89,14 @@ final class LinksTest extends PluginTestCase {
 	}
 
 	public function test_text_is_escaped(): void {
-		$this->load( [ 'plugin_links' => [ 'x' => [ 'url' => 'https://example.test', 'text' => '<b>Bold</b>' ] ] ] );
+		$this->load( [
+			'plugin_links' => [
+				'x' => [
+					'url' => 'https://example.test',
+					'text' => '<b>Bold</b>',
+				],
+			],
+		] );
 
 		$this->assertStringContainsString( '&lt;b&gt;Bold&lt;/b&gt;', apply_filters( 'plugin_action_links_linked/linked.php', [] )['x'] );
 	}
@@ -102,7 +109,10 @@ final class LinksTest extends PluginTestCase {
 		);
 
 		$this->assertSame(
-			[ 'settings' => '<a href="https://example.test/settings">Settings</a>', 'deactivate' => 'Deactivate' ],
+			[
+				'settings' => '<a href="https://example.test/settings">Settings</a>',
+				'deactivate' => 'Deactivate',
+			],
 			apply_filters( 'plugin_action_links_own/own.php', [ 'deactivate' => 'Deactivate' ] )
 		);
 		$this->assertSame(

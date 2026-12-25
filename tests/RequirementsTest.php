@@ -73,7 +73,12 @@ final class RequirementsTest extends TestCase {
 	}
 
 	public function test_a_plugin_minimum_ending_in_zero_is_its_release(): void {
-		$at = static fn( string $version ) => new Requirements( [ 'dep' => [ 'current' => static fn() => $version, 'minimum' => '3.6.0' ] ] );
+		$at = static fn( string $version ) => new Requirements( [
+			'dep' => [
+				'current' => static fn() => $version,
+				'minimum' => '3.6.0',
+			],
+		] );
 
 		$this->assertTrue( $at( '3.6' )->met(), 'version_compare() puts 3.6 below 3.6.0.' );
 		$this->assertTrue( $at( '3.6.0' )->met() );
@@ -207,8 +212,20 @@ final class RequirementsTest extends TestCase {
 			'version' => '5.0',
 		];
 
-		$this->assertTrue( ( new Requirements( [ 'dep' => [ 'check' => $check, 'type' => 'callback', 'minimum' => '4.0' ] ] ) )->met() );
-		$this->assertFalse( ( new Requirements( [ 'dep' => [ 'check' => $check, 'type' => 'callback', 'minimum' => '6.0' ] ] ) )->met() );
+		$this->assertTrue( ( new Requirements( [
+			'dep' => [
+				'check' => $check,
+				'type' => 'callback',
+				'minimum' => '4.0',
+			],
+		] ) )->met() );
+		$this->assertFalse( ( new Requirements( [
+			'dep' => [
+				'check' => $check,
+				'type' => 'callback',
+				'minimum' => '6.0',
+			],
+		] ) )->met() );
 	}
 
 	/**
@@ -237,7 +254,12 @@ final class RequirementsTest extends TestCase {
 	 * A version from `current` is enough to say the dependency is there.
 	 */
 	public function test_a_version_alone_means_it_exists(): void {
-		$this->assertTrue( ( new Requirements( [ 'dep' => [ 'current' => static fn(): string => '2.0', 'minimum' => '1.0' ] ] ) )->met() );
+		$this->assertTrue( ( new Requirements( [
+			'dep' => [
+				'current' => static fn(): string => '2.0',
+				'minimum' => '1.0',
+			],
+		] ) )->met() );
 	}
 
 	/**
@@ -248,13 +270,26 @@ final class RequirementsTest extends TestCase {
 	 * fatal error on the plugins screen.
 	 */
 	public function test_a_name_that_is_a_function_is_not_called(): void {
-		$requirements = new Requirements( [ 'dep' => [ 'name' => 'Date', 'check' => 'PL_NOT_DEFINED', 'type' => 'constant', 'minimum' => '1.0' ] ] );
+		$requirements = new Requirements( [
+			'dep' => [
+				'name' => 'Date',
+				'check' => 'PL_NOT_DEFINED',
+				'type' => 'constant',
+				'minimum' => '1.0',
+			],
+		] );
 
 		$this->assertStringContainsString( '<strong>Date</strong>', $requirements->errors()->get_error_message( 'requirement_dep' ) );
 	}
 
 	public function test_a_closure_name_is_called(): void {
-		$requirements = new Requirements( [ 'dep' => [ 'name' => static fn(): string => 'Late Name', 'check' => 'PL_NOT_DEFINED', 'type' => 'constant' ] ] );
+		$requirements = new Requirements( [
+			'dep' => [
+				'name' => static fn(): string => 'Late Name',
+				'check' => 'PL_NOT_DEFINED',
+				'type' => 'constant',
+			],
+		] );
 
 		$this->assertStringContainsString( 'Late Name', $requirements->errors()->get_error_message( 'requirement_dep' ) );
 	}
@@ -262,7 +297,13 @@ final class RequirementsTest extends TestCase {
 	// -- What is said ------------------------------------------------------
 
 	public function test_a_missing_dependency_without_a_minimum_says_only_that(): void {
-		$message = ( new Requirements( [ 'dep' => [ 'name' => 'Some Plugin', 'check' => 'PL_NOT_DEFINED', 'type' => 'constant' ] ] ) )
+		$message = ( new Requirements( [
+			'dep' => [
+				'name' => 'Some Plugin',
+				'check' => 'PL_NOT_DEFINED',
+				'type' => 'constant',
+			],
+		] ) )
 			->errors()
 			->get_error_message( 'requirement_dep' );
 
@@ -270,7 +311,14 @@ final class RequirementsTest extends TestCase {
 	}
 
 	public function test_a_missing_dependency_with_a_minimum_names_it(): void {
-		$message = ( new Requirements( [ 'dep' => [ 'name' => 'Some Plugin', 'check' => 'PL_NOT_DEFINED', 'type' => 'constant', 'minimum' => '2.0' ] ] ) )
+		$message = ( new Requirements( [
+			'dep' => [
+				'name' => 'Some Plugin',
+				'check' => 'PL_NOT_DEFINED',
+				'type' => 'constant',
+				'minimum' => '2.0',
+			],
+		] ) )
 			->errors()
 			->get_error_message( 'requirement_dep' );
 
@@ -284,7 +332,13 @@ final class RequirementsTest extends TestCase {
 	}
 
 	public function test_a_name_is_escaped(): void {
-		$message = ( new Requirements( [ 'dep' => [ 'name' => '<img src=x>', 'check' => 'PL_NOT_DEFINED', 'type' => 'constant' ] ] ) )
+		$message = ( new Requirements( [
+			'dep' => [
+				'name' => '<img src=x>',
+				'check' => 'PL_NOT_DEFINED',
+				'type' => 'constant',
+			],
+		] ) )
 			->errors()
 			->get_error_message( 'requirement_dep' );
 
@@ -296,7 +350,11 @@ final class RequirementsTest extends TestCase {
 
 		$this->assertSame(
 			[ 'requirement_php', 'requirement_wp' ],
-			( new Requirements( [ 'php' => '99.0', 'wp' => '99.0', 'Engine' => [ 'check' => 'PHP_VERSION' ] ] ) )->errors()->get_error_codes(),
+			( new Requirements( [
+				'php' => '99.0',
+				'wp' => '99.0',
+				'Engine' => [ 'check' => 'PHP_VERSION' ],
+			] ) )->errors()->get_error_codes(),
 			'A requirement that holds was reported.'
 		);
 	}
@@ -326,7 +384,13 @@ final class RequirementsTest extends TestCase {
 	public function test_an_active_conflicting_plugin_blocks_loading(): void {
 		$GLOBALS['pl']['active'] = [ 'other/other.php' ];
 
-		$requirements = new Requirements( [], [ 'other' => [ 'name' => 'Other', 'plugin' => 'other/other.php', 'action' => 'notice' ] ] );
+		$requirements = new Requirements( [], [
+			'other' => [
+				'name' => 'Other',
+				'plugin' => 'other/other.php',
+				'action' => 'notice',
+			],
+		] );
 
 		$this->assertFalse( $requirements->met() );
 		$this->assertSame( [ 'conflict_other' ], $requirements->errors()->get_error_codes() );
@@ -374,7 +438,13 @@ final class RequirementsTest extends TestCase {
 	public function test_a_custom_conflict_message_is_used(): void {
 		$GLOBALS['pl']['active'] = [ 'other/other.php' ];
 
-		$requirements = new Requirements( [], [ 'other' => [ 'plugin' => 'other/other.php', 'action' => 'notice', 'message' => 'Turn off Other first.' ] ] );
+		$requirements = new Requirements( [], [
+			'other' => [
+				'plugin' => 'other/other.php',
+				'action' => 'notice',
+				'message' => 'Turn off Other first.',
+			],
+		] );
 
 		$this->assertSame( 'Turn off Other first.', $requirements->errors()->get_error_message( 'conflict_other' ) );
 		$this->assertTrue( $requirements->conflicts()['other']['conflict'] );
